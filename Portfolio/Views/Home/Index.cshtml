@@ -1,0 +1,38 @@
+﻿@model List<MyPortfolio>
+
+@{
+    ViewData["Title"] = "صفحه اصلی";
+    ViewData["keywords"] = "project,my project";
+}
+@section SEO
+{
+    <meta name="keywords" content="project, my project, my personal project" />
+    <meta name="description" content="index description" />
+}
+
+<section id="one">
+    <header class="major">
+        <h2>
+            @ViewData["Titletext"]
+        </h2>
+    </header>
+    <p>
+        @ViewBag.HeadingText
+    </p>
+</section>
+<section id="two">
+    <h2>پروژه‌های کاری ما</h2>
+    <div class="row">
+        @foreach (var portfolio in Model)
+        {
+            <article class="6u 12u$(xsmall) work-item">
+                <a href="~/images/thumbs/@portfolio.Image" alt="@portfolio.Title" title="@portfolio.Description" class="image fit thumb">
+                    <img src="~/images/thumbs/@portfolio.Image" alt="@portfolio.Title" title="@portfolio.Description" />
+                </a>
+                <h3>@portfolio.Title</h3>
+                <p>@portfolio.Description</p>
+            </article>
+        }
+    </div>
+</section>
+

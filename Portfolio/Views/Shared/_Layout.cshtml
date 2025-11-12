@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | Portfolio</title>
+
+    @RenderSection("SEO", required : true)
+    <link rel="stylesheet" href="~/css/skel.css" />
+    <link rel="stylesheet" href="~/css/style.css" />
+    <link rel="stylesheet" href="~/css/style-xlarge.css" />
+</head>
+<body id="top">
+    <header id="header">
+        <a href="#" class="image avatar"><img src="~/images/WIN_20230814_03_02_45_Pro.jpg" alt="Alternate Text" /></a>
+        <h1><strong>نمونه کار من</strong></h1>
+        @* <a href="index" style="margin-left:10px;">صفحه اصلی</a> *@
+        @* <a href="@Url.Action("Index","Home")" style="margin-left:10px;">صفحه اصلی</a> *@
+        <a asp-controller="Home" asp-action="index" style="margin-left:10px;">صفحه اصلی</a>
+        @* <a href="Home/contact">تماس با من</a> *@
+        @* <a href="@Url.Action("Contact","Home")">تماس با من</a> *@
+        <a asp-controller="Home" asp-action="Contact">تماس با من</a>
+    </header>
+
+    <div id="main">
+        @RenderBody()
+    </div>
+    
+    <footer>
+        <ul>
+            <li><a href="#">Twitter</a></li>
+            <li><a href="#">Github</a></li>
+            <li><a href="#">Dribble</a></li>
+            <li><a href="#">Email</a></li>
+        </ul>
+    </footer>
+
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/jquery.poptrox.min.js"></script>
+    <script src="~/js/skel.min.js"></script>
+    <script src="~/js/init.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
